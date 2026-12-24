@@ -2,7 +2,7 @@ import {ChangeDetectionStrategy, Component, computed, ElementRef, inject, input,
 import {InputTextModule} from '@openng/optimus-ui/inputtext';
 import {FloatLabel} from "@openng/optimus-ui/floatlabel";
 import {FormValueControl} from "@angular/forms/signals";
-import {FormFieldComponent} from '../form-field/form-field.component';
+import {FormFieldComponent} from 'springest/form-field';
 
 let nextInputId = 0;
 
@@ -36,6 +36,12 @@ export class BasicInputComponent<T extends string | number | null = string> impl
     readonly ariaLabelledBy = input<string>();
     readonly ariaDescribedBy = input<string>();
     readonly ariaInvalid = input<boolean | string>();
+    readonly icon = input<string>();
+    readonly iconPos = input<'left' | 'right'>('left');
+    readonly floatLabel = input(true);
+    protected readonly inputName = computed(() => this.floatLabel()
+        ? this.ariaLabel()
+        : this.ariaLabel() || this.label() || this.placeholder() || null);
     readonly effectiveId = computed(() => this.formField?.controlId() ?? this.inputId());
     readonly value = model<T>('' as T);
     readonly touched = model<boolean>(false);

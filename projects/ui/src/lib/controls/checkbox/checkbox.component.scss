@@ -5,7 +5,7 @@ app-checkbox {
     gap: 8px;
 
     .checkbox-label {
-      color: #334155;
+      color: var(--springest-text, #334155);
       font-size: 14px;
       cursor: pointer;
       user-select: none;
@@ -27,8 +27,8 @@ app-checkbox {
     justify-content: center;
     width: 20px !important;
     height: 20px !important;
-    border: 2px solid #cbd5e1 !important;
-    background: #ffffff !important;
+    border: 2px solid var(--springest-border, #cbd5e1) !important;
+    background: var(--springest-surface, #ffffff) !important;
     border-radius: 4px !important;
     transition: all 0.2s !important;
     box-shadow: none !important;
@@ -36,22 +36,22 @@ app-checkbox {
   }
 
   .p-checkbox:not(.p-disabled):hover .p-checkbox-box {
-    border-color: #1e40af !important;
-    background: #f0f7ff !important;
+    border-color: var(--springest-accent, #1e40af) !important;
+    background: var(--springest-accent-soft, #f0f7ff) !important;
   }
 
   .p-checkbox-box.p-highlight {
-    border-color: #1e40af !important;
-    background: #1e40af !important;
+    border-color: var(--springest-accent, #1e40af) !important;
+    background: var(--springest-accent, #1e40af) !important;
   }
 
   .p-checkbox:not(.p-disabled):hover .p-checkbox-box.p-highlight {
-    border-color: #1e3a8a !important;
-    background: #1e3a8a !important;
+    border-color: var(--springest-accent-hover, #1e3a8a) !important;
+    background: var(--springest-accent-hover, #1e3a8a) !important;
   }
 
   .p-checkbox-box.p-focus {
-    outline: 2px solid #93c5fd !important;
+    outline: 2px solid var(--springest-focus-ring, #93c5fd) !important;
     outline-offset: 2px !important;
     box-shadow: none !important;
   }
@@ -63,13 +63,13 @@ app-checkbox {
     width: 12px !important;
     height: 12px !important;
     font-size: 12px !important;
-    color: #ffffff !important;
+    color: var(--springest-on-accent, #ffffff) !important;
     transition: all 0.2s !important;
   }
 
   .p-checkbox.p-disabled .p-checkbox-box {
-    background: #f1f5f9 !important;
-    border-color: #e2e8f0 !important;
+    background: var(--springest-surface-disabled, #f1f5f9) !important;
+    border-color: var(--springest-border-disabled, #e2e8f0) !important;
     opacity: 0.6 !important;
     cursor: not-allowed !important;
   }

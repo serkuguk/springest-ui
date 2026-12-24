@@ -5,7 +5,7 @@ Standalone UI components for Angular 22.2, OptimusUI 2 and Signal Forms.
 ## Install
 
 ```sh
-pnpm add springest@0.4.0 @openng/optimus-ui@2.0.2 @openng/optimus-ui-themes@2.0.2 @openng/icons@1.0.0 @ngx-translate/core@^18.0.0 chart.js@^4.5.0
+pnpm add springest@0.5.0 @openng/optimus-ui@2.0.2 @openng/optimus-ui-themes@2.0.2 @openng/icons@1.0.0 @ngx-translate/core@^18.0.0 chart.js@^4.5.0
 ```
 
 Angular common/core/forms/platform-browser/router (^22.2.2), CDK (^22.2.3) and RxJS (^7.8.0) must be provided by the application. This release supports Angular 22 only and uses stable Angular Signal Forms. Configure an OptimusUI theme in your application.
@@ -40,9 +40,88 @@ Add the icon font to the application's global `styles.css`:
 
 Theme and icons are application dependencies; springest does not configure them.
 
+## Import by parts
+
+Every component also has its own entry point, so an application can load only what a route needs:
+
+```ts
+import {ButtonComponent} from 'springest/button';
+import {BasicInputComponent} from 'springest/basic-input';
+import {FormFieldComponent} from 'springest/form-field';
+```
+
+| Entry point | Exports |
+| --- | --- |
+| `springest/avatar` | AvatarComponent |
+| `springest/basic-input` | BasicInputComponent |
+| `springest/basic-select` | BasicSelectComponent |
+| `springest/button` | ButtonComponent and its types |
+| `springest/calendar` | CalendarComponent |
+| `springest/charts` | ChartsComponent and the chart option types |
+| `springest/checkbox` | CheckboxComponent |
+| `springest/dialog` | DialogComponent |
+| `springest/file-picker` | FilePickerComponent |
+| `springest/form-field` | FormFieldComponent, FieldErrorMessages |
+| `springest/input-number` | InputNumberComponent |
+| `springest/multi-select` | MultiSelectComponent |
+| `springest/pagination` | PaginationComponent |
+| `springest/password-input` | PasswordInputComponent |
+| `springest/segmented-control` | SegmentedControlComponent and its context type |
+| `springest/stepper` | StepperControlComponent, StepperStepDirective and their types |
+| `springest/table` | TableComponent and its types |
+| `springest/textarea` | TextareaComponent |
+| `springest/toast` | ToastComponent, ToastService and their types |
+| `springest/toggle` | ToggleComponent |
+| `springest/types` | ControlItemInterface, Value, ChartData and the other shared types |
+
+`springest` still exports everything above. A class imported from a part and from `springest` is the same class, so both forms can be mixed. The OptimusUI re-exports and the types `AccordionValue`, `TooltipPosition`, `TooltipEvent` and `ConfirmPopupDefaultFocus` are available only from `springest`.
+
+## Colours
+
+Component styles read the `--springest-*` custom properties below. springest never sets them, so define any of them on `:root`, on a block or on a single component; a variable that is not set keeps the default colour.
+
+```css
+:root {
+  --springest-accent: #2d5016;
+  --springest-accent-hover: #3e6b20;
+}
+```
+
+| Variables (`--springest-…`) | Used for |
+| --- | --- |
+| `accent`, `accent-hover`, `accent-soft`, `on-accent` | Button, active stepper step, table link and hovered table row |
+| `success` | Completed stepper step (see the note below) |
+| `outlined-text`, `outlined-border`, `outlined-border-hover`, `outlined-surface-hover` | Outlined button that is not icon-only. When unset they follow `accent`, `accent-hover` and `accent-soft` |
+| `surface`, `surface-muted`, `surface-alt`, `surface-disabled` | Fields, table cells, icon-only buttons and stepper panels; table header, step number and hovered step; even table rows; disabled state |
+| `border`, `border-hover`, `border-focus`, `border-disabled`, `focus-ring` | Borders of fields, table, icon-only buttons and stepper divider lines (not the step connectors); focus ring of fields, stepper steps and buttons that are not icon-only |
+| `text`, `text-muted`, `text-disabled` | Text of fields and table cells; labels, placeholders, field icons, table header and table paginator, inactive steps and stepper content with its navigation buttons; disabled text |
+| `danger`, `warning` | Error text of FormFieldComponent and error border of BasicInputComponent; warning text (see the note below) |
+| `shadow`, `shadow-hover` | Shadow colour of buttons that are neither outlined nor icon-only |
+
+“Fields” here means BasicInput, PasswordInput, BasicSelect and Calendar. Other components, such as Textarea, InputNumber and MultiSelect, do not read these variables.
+
+In the stepper, `--p-surface-200` of the OptimusUI theme still colours the panel borders when `--springest-border` is not set.
+
+Limits:
+
+- The colour of a floating label on a focused or filled field comes from the OptimusUI theme; `text-muted` applies to the label at rest.
+- On hover and focus the OptimusUI theme styles a text field and a BasicSelectComponent with selectors as specific as the ones of springest, so the stylesheet loaded later wins. If `border-hover`, `border-focus` or `focus-ring` have no effect on them, override the OptimusUI theme tokens or use a more specific selector.
+- The colour variables do not reach CheckboxComponent: its stylesheet does not apply to the rendered checkbox, which takes its colours from the OptimusUI theme, as in 0.4.0.
+- `surface-disabled`, `border-disabled` and `text-disabled` apply only to a disabled button that is not icon-only, CalendarComponent and BasicSelectComponent; an outlined button takes no `surface-disabled` and BasicSelect takes no `text-disabled`. They have no effect on a disabled text field, which keeps the normal border and takes its background and text colour from the OptimusUI theme or from `surface` and `text`, depending on which stylesheet loads later, or a disabled password field, which keeps the colours of an enabled one, nor on icon-only buttons and stepper steps, as in 0.4.0.
+- `success` and `warning` have no visible effect in this release: no element rendered by springest matches the rules that read them.
+
+## Upgrade from springest 0.4.0
+
+Install `springest@0.5.0`. Selectors, inputs, outputs and peer dependencies of 0.4.0 are unchanged, and imports from `springest` keep working.
+
+- `styleClass="p-button-outlined"` on `app-button` now gives an outlined button: transparent background, accent border and text, no shadow. In 0.4.0 it looked like a filled button, so check the places that already pass this class. Icon-only buttons look the same as before.
+- Table shows a dash instead of an invalid date in date columns.
+- The accessible names of the table editing buttons and of the FilePicker clear button can be translated (`TABLE.EDIT_ROW`, `TABLE.SAVE_ROW`, `TABLE.CANCEL_EDITING`, `FILE_PICKER.CLEAR_FILES`).
+- Stepper starts on the first step that is not disabled.
+
 ## Upgrade from springest 0.3.0
 
-Remove `primeng` and replace springest with `springest@0.4.0` and the packages above using pnpm. Remove old theme/icon packages once the application no longer imports them. Keep Angular 22.2, Chart.js and ngx-translate on their existing compatible versions. Do not bypass peer-dependency checks.
+Remove `primeng` and replace springest with `springest@0.5.0` and the packages above using pnpm. Remove old theme/icon packages once the application no longer imports them. Keep Angular 22.2, Chart.js and ngx-translate on their existing compatible versions. Do not bypass peer-dependency checks.
 
 | Previous application configuration | Replacement |
 | --- | --- |
@@ -115,6 +194,21 @@ Import `PasswordInputComponent` for password fields. Its `autocomplete` reaches 
 <app-basic-input label="Username" autocomplete="username" autocapitalize="off" [(value)]="username" />
 ```
 
+### Icon and floating label
+
+`app-basic-input` can draw an icon inside the field. `icon` is a CSS class, such as `pi pi-search`; an empty string means no icon. `iconPos` is `left` (default) or `right`. The icon is decorative: screen readers skip it and a click on it goes to the input.
+
+```html
+<app-basic-input label="Email" icon="pi pi-envelope" [(value)]="email" />
+<app-basic-input label="Code" icon="pi pi-info-circle" iconPos="right" [(value)]="code" />
+```
+
+Set `floatLabel` to false to drop the floating label; it is true by default. `placeholder` then becomes an ordinary placeholder, and an empty string removes it; without a `placeholder` the default text “Input some text...” is shown. The accessible name of the input is `ariaLabel`, otherwise `label`, otherwise `placeholder`; `ariaLabelledBy` and the label of `app-form-field` work as before and take precedence. `labelType` has no effect.
+
+```html
+<app-basic-input [floatLabel]="false" placeholder="" ariaLabel="Search" icon="pi pi-search" [(value)]="query" />
+```
+
 FormField displays the first error after touch or when `submitted` is true. Angular `submit()` also marks invalid fields touched. Reset your `submitted` signal when starting a fresh form. Messages prefer `errorMessages` overrides, then the validator's `message`, then English defaults. The existing `ERRORS.FIELD_REQUIRED` translation is used when available. Override entries can be text or a function receiving the error parameters:
 
 ```html
@@ -167,6 +261,12 @@ SegmentedControl selects one scalar value and defaults to `variant="segments"`. 
   [rowsPerPageOptions]="[10, 25, 100]" (pageChange)="loadPage($event)" />
 ```
 
+For a secondary action add the OptimusUI outlined class:
+
+```html
+<app-button label="Details" styleClass="p-button-outlined" />
+```
+
 Import `ButtonComponent`, `DialogComponent`, and `PaginationComponent`. Button projects nested content into its actual button and forwards its `aria` dictionary there. Loading shows the OptimusUI spinner, sets `aria-busy`, and disables activation; use an accessible name for icon-only buttons.
 
 Dialog is modal and traps focus, restoring the opener's focus after closing. `closable` and `closeOnEscape` default to true; `dismissableMask` defaults to false. Set `dismissableMask` to true to allow background dismissal. Set `closable` to false during saving to hide the close button and block Escape/background dismissal, including while the dialog is already open. `closeAriaLabel` supplies the close button's accessible name; leaving it unset preserves OptimusUI's existing default. Dragging and resizing are disabled. The application supplies all action buttons through `[dialogActions]` and controls `visible`; disable or guard its own Cancel action during saving too.
@@ -205,7 +305,7 @@ export class AppComponent {
 
 ## Available components
 
-All imports below come from `springest`. Existing selectors remain unchanged.
+All imports below come from `springest` or from the part of the component (see Import by parts). Existing selectors remain unchanged.
 
 | Area | Exports |
 | --- | --- |

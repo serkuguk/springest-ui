@@ -1,33 +1,33 @@
 :host ::ng-deep .app-input {
   height: 1.9rem;
-  color: #495057;
+  color: var(--springest-text, #495057);
   width: 100%;
   padding-left: 0.2rem;
   margin: -1rem 0rem -1rem -0.3rem;
-  background-color: #fff;
+  background-color: var(--springest-surface, #fff);
 }
 
 :host::ng-deep .ui-inputtext {
   height: 2.1rem;
-  color: #495057;
+  color: var(--springest-text, #495057);
   width: 100%;
 }
 
 :host::ng-deep .ui-inputtext:focus {
-  border: 1px solid rgba(135, 220, 55, 1) !important;
-  -webkit-box-shadow: 0 0 0 0.2rem rgba(72, 126, 22, 0.25) !important;
-  box-shadow: 0 0 0 0.2rem rgba(72, 126, 22, 0.25) !important;
+  border: 1px solid var(--springest-border-focus, rgba(135, 220, 55, 1)) !important;
+  -webkit-box-shadow: 0 0 0 0.2rem var(--springest-focus-ring, rgba(72, 126, 22, 0.25)) !important;
+  box-shadow: 0 0 0 0.2rem var(--springest-focus-ring, rgba(72, 126, 22, 0.25)) !important;
   outline: none !important;
 }
 
 :host::ng-deep .ui-inputtext:hover {
-  border: 1px solid rgba(206, 212, 218, 1) !important;
+  border: 1px solid var(--springest-border-hover, rgba(206, 212, 218, 1)) !important;
 }
 
 :host::ng-deep .ui-inputtext[disabled] {
-  background: rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.18);
-  color: rgba(0, 0, 0, 1);
+  background: var(--springest-surface-disabled, rgba(0, 0, 0, 0.05));
+  border: 1px solid var(--springest-border-disabled, rgba(0, 0, 0, 0.18));
+  color: var(--springest-text-disabled, rgba(0, 0, 0, 1));
 }
 
 :host ::ng-deep .custom-table {
@@ -36,33 +36,33 @@
 }
 
 :host ::ng-deep .custom-table .p-datatable-table-container {
-  border: 1px solid #dbe5f0;
+  border: 1px solid var(--springest-border, #dbe5f0);
   border-radius: 1rem;
   overflow: hidden;
 }
 
 :host ::ng-deep .custom-table .p-datatable-thead > tr > th {
   padding: 0.95rem 1rem;
-  background: #f8fafc;
-  border-color: #dbe5f0;
-  color: #334155;
+  background: var(--springest-surface-muted, #f8fafc);
+  border-color: var(--springest-border, #dbe5f0);
+  color: var(--springest-text-muted, #334155);
   font-size: 0.86rem;
   font-weight: 700;
 }
 
 :host ::ng-deep .custom-table .p-datatable-tbody > tr > td {
   padding: 0.95rem 1rem;
-  background-color: #ffffff;
-  border-color: #e2e8f0;
-  color: #0f172a;
+  background-color: var(--springest-surface, #ffffff);
+  border-color: var(--springest-border, #e2e8f0);
+  color: var(--springest-text, #0f172a);
 }
 
 :host ::ng-deep .custom-table .p-datatable-tbody > tr:nth-child(even) > td {
-  background: #f8fbff;
+  background: var(--springest-surface-alt, #f8fbff);
 }
 
 :host ::ng-deep .custom-table .p-datatable-tbody > tr:hover > td {
-  background: #eff6ff;
+  background: var(--springest-accent-soft, #eff6ff);
 }
 
 :host ::ng-deep .custom-table th,
@@ -108,7 +108,7 @@
   cursor: pointer;
   display: block;
   width: 100%;
-  color: #2563eb;
+  color: var(--springest-accent, #2563eb);
 }
 
 :host ::ng-deep .custom-table .p-sortable-column-icon,
@@ -118,7 +118,7 @@
 :host ::ng-deep .custom-table .p-paginator-prev,
 :host ::ng-deep .custom-table .p-paginator-first,
 :host ::ng-deep .custom-table .p-paginator-last {
-  color: #475569;
+  color: var(--springest-text-muted, #475569);
 }
 
 :host ::ng-deep .custom-table .p-paginator {

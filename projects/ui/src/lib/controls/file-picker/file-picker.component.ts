@@ -2,8 +2,8 @@ import {ChangeDetectionStrategy, Component, computed, effect, ElementRef, inject
 import {FormValueControl} from '@angular/forms/signals';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {TranslateService} from '@ngx-translate/core';
-import {ButtonComponent} from '../../button/button.component';
-import {FormFieldComponent} from '../form-field/form-field.component';
+import {ButtonComponent} from 'springest/button';
+import {FormFieldComponent} from 'springest/form-field';
 
 let nextId = 0;
 

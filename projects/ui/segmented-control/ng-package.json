@@ -1,0 +1,5 @@
+{
+  "lib": {
+    "entryFile": "../src/lib/controls/segmented-control/index.ts"
+  }
+}

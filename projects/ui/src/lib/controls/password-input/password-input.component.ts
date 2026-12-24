@@ -4,7 +4,7 @@ import {FormsModule} from "@angular/forms";
 import {Password} from "@openng/optimus-ui/password";
 import {FormValueControl} from "@angular/forms/signals";
 
-import {FormFieldComponent} from '../form-field/form-field.component';
+import {FormFieldComponent} from 'springest/form-field';
 
 let nextId = 0;
 
