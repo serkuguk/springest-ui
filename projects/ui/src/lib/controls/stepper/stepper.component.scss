@@ -13,18 +13,18 @@
 // =============================================================================
 
 // Text colors - CRITICAL: Must be visible on white backgrounds
-$stepper-text-primary: #18181b;           // zinc-900
-$stepper-text-secondary: #52525b;         // zinc-600
-$stepper-text-muted: #71717a;             // zinc-500
-$stepper-text-active: #059669;            // emerald-600
-$stepper-text-completed: #10b981;         // emerald-500
+$stepper-text-primary: var(--springest-text, #18181b); // zinc-900
+$stepper-text-secondary: var(--springest-text-muted, #52525b); // zinc-600
+$stepper-text-muted: var(--springest-text-disabled, #71717a); // zinc-500
+$stepper-text-active: var(--springest-accent, #059669); // emerald-600
+$stepper-text-completed: var(--springest-success, #10b981); // emerald-500
 
 // Background colors
-$stepper-bg-active: rgba(5, 150, 105, 0.1);
-$stepper-bg-hover: rgba(24, 24, 27, 0.05);
-$stepper-bg-step-number: #e4e4e7;         // zinc-200
-$stepper-bg-step-active: #059669;         // emerald-600
-$stepper-bg-step-completed: #10b981;      // emerald-500
+$stepper-bg-active: var(--springest-accent-soft, rgba(5, 150, 105, 0.1));
+$stepper-bg-hover: var(--springest-surface-muted, rgba(24, 24, 27, 0.05));
+$stepper-bg-step-number: var(--springest-surface-muted, #e4e4e7); // zinc-200
+$stepper-bg-step-active: var(--springest-accent, #059669); // emerald-600
+$stepper-bg-step-completed: var(--springest-success, #10b981); // emerald-500
 
 // Spacing
 $stepper-gap-sm: 0.5rem;
@@ -35,11 +35,12 @@ $stepper-padding-md: 0.75rem;
 $stepper-padding-lg: 1rem;
 
 // Borders
-$stepper-border-color: #e4e4e7;           // zinc-200
-$stepper-border-active: #059669;          // emerald-600
+$stepper-border-color: var(--springest-border, #e4e4e7); // zinc-200
+// the panel borders also honour the theme's surface colour, after springest's own
+$stepper-border-panel: var(--springest-border, var(--p-surface-200, #e4e4e7));
 
 // Focus (accessibility)
-$stepper-focus-ring: rgba(5, 150, 105, 0.5);
+$stepper-focus-ring: var(--springest-focus-ring, rgba(5, 150, 105, 0.5));
 
 // =============================================================================
 // Wrapper Styles
@@ -69,7 +70,7 @@ $stepper-focus-ring: rgba(5, 150, 105, 0.5);
         gap: $stepper-gap-sm;
         margin-top: $stepper-gap-lg;
         padding-top: $stepper-gap-lg;
-        border-top: 1px solid var(--p-surface-200, $stepper-border-color);
+        border-top: 1px solid $stepper-border-panel;
     }
 }
 
@@ -80,7 +81,7 @@ $stepper-focus-ring: rgba(5, 150, 105, 0.5);
 .stepper-control--vertical {
     .step-content--vertical {
         padding: $stepper-padding-lg 0 $stepper-padding-lg 1.5rem;
-        border-left: 2px solid var(--p-surface-200, $stepper-border-color);
+        border-left: 2px solid $stepper-border-panel;
         margin-left: $stepper-gap-md;
     }
 
@@ -181,7 +182,7 @@ $stepper-focus-ring: rgba(5, 150, 105, 0.5);
 
             .p-step-number {
                 background-color: $stepper-bg-step-active;
-                color: #ffffff;
+                color: var(--springest-on-accent, #ffffff);
             }
 
             .p-step-title {
@@ -194,7 +195,7 @@ $stepper-focus-ring: rgba(5, 150, 105, 0.5);
         &.p-step-completed {
             .p-step-number {
                 background-color: $stepper-bg-step-completed;
-                color: #ffffff;
+                color: var(--springest-on-accent, #ffffff);
             }
 
             .p-step-title {
@@ -270,7 +271,7 @@ $stepper-focus-ring: rgba(5, 150, 105, 0.5);
     .p-step-panel,
     .p-step-panels {
         padding: $stepper-padding-lg 0;
-        background-color: #ffffff !important;
+        background-color: var(--springest-surface, #ffffff) !important;
     }
 
     // -------------------------------------------------------------------------
@@ -278,7 +279,7 @@ $stepper-focus-ring: rgba(5, 150, 105, 0.5);
     // -------------------------------------------------------------------------
 
     .p-steppanel {
-        background-color: #ffffff !important;
+        background-color: var(--springest-surface, #ffffff) !important;
         color: $stepper-text-primary !important;
         padding: $stepper-padding-lg;
         padding-left: calc($stepper-gap-lg + $stepper-padding-lg);
@@ -292,13 +293,13 @@ $stepper-focus-ring: rgba(5, 150, 105, 0.5);
 
         // Active panel styling
         &.p-steppanel-active {
-            background-color: #ffffff !important;
+            background-color: var(--springest-surface, #ffffff) !important;
         }
     }
 
     // Additional selector for step panel content wrapper
     .p-steppanel-content {
-        background-color: #ffffff !important;
+        background-color: var(--springest-surface, #ffffff) !important;
         color: $stepper-text-primary !important;
 
         p {
@@ -308,7 +309,7 @@ $stepper-focus-ring: rgba(5, 150, 105, 0.5);
 
     // Override any stepper content area that may have dark backgrounds
     .p-stepper-content {
-        background-color: #ffffff !important;
+        background-color: var(--springest-surface, #ffffff) !important;
     }
 
     // -------------------------------------------------------------------------

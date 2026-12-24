@@ -1,0 +1,5 @@
+{
+  "lib": {
+    "entryFile": "../src/lib/controls/basic-select/index.ts"
+  }
+}

@@ -3,8 +3,8 @@ import {ChangeDetectionStrategy, Component, computed, contentChild, ElementRef, 
 import {FormsModule} from '@angular/forms';
 import {FormValueControl} from '@angular/forms/signals';
 import {SelectButtonModule} from '@openng/optimus-ui/selectbutton';
-import {ControlItemInterface, Value} from '../../types';
-import {FormFieldComponent} from '../form-field/form-field.component';
+import {ControlItemInterface, Value} from 'springest/types';
+import {FormFieldComponent} from 'springest/form-field';
 
 export interface SegmentedControlItemContext {
     $implicit: ControlItemInterface;

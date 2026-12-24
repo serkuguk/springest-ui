@@ -1,6 +1,6 @@
 import {ChangeDetectionStrategy, Component, input} from '@angular/core';
 import {UIChart} from "@openng/optimus-ui/chart";
-import {ChartData} from '../types';
+import {ChartData} from 'springest/types';
 import {ChartOptionsInput} from './interface/chart-options.interface';
 
 @Component({
