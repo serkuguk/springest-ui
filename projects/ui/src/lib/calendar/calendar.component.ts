@@ -4,7 +4,7 @@ import {FormValueControl} from '@angular/forms/signals';
 import {DatePickerModule} from '@openng/optimus-ui/datepicker';
 import {FloatLabelModule} from '@openng/optimus-ui/floatlabel';
 
-import {FormFieldComponent} from '../controls/form-field/form-field.component';
+import {FormFieldComponent} from 'springest/form-field';
 
 let nextId = 0;
 

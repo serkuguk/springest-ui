@@ -13,9 +13,9 @@ import type {MultiSelectPassThrough} from "@openng/optimus-ui/types/multiselect"
 import {PassThroughOption} from '@openng/optimus-ui/api';
 import {FormControl, ReactiveFormsModule} from "@angular/forms";
 import {FormValueControl} from "@angular/forms/signals";
-import {ControlItemInterface, Value} from '../../types';
+import {ControlItemInterface, Value} from 'springest/types';
 
-import {FormFieldComponent} from '../form-field/form-field.component';
+import {FormFieldComponent} from 'springest/form-field';
 
 let nextId = 0;
 

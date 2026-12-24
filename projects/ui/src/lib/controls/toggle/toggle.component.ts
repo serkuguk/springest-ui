@@ -2,7 +2,7 @@ import {ChangeDetectionStrategy, Component, computed, inject, input, model, outp
 import {FormValueControl} from '@angular/forms/signals';
 import {FormsModule} from '@angular/forms';
 import {ToggleSwitch, ToggleSwitchModule} from '@openng/optimus-ui/toggleswitch';
-import {FormFieldComponent} from '../form-field/form-field.component';
+import {FormFieldComponent} from 'springest/form-field';
 
 let nextId = 0;
 

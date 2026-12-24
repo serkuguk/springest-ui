@@ -39,6 +39,10 @@ const config = {
   testMatch: patterns.length
     ? patterns.map(pattern => `**/${pattern}`)
     : ['**/projects/ui/src/lib/toast/toast.component.spec.ts'],
+  moduleNameMapper: {
+    ...preset.moduleNameMapper,
+    '^springest/(.*)$': ['<rootDir>/projects/ui/src/lib/$1/index.ts', '<rootDir>/projects/ui/src/lib/controls/$1/index.ts', '<rootDir>/projects/ui/src/lib/$1.ts'],
+  },
   modulePathIgnorePatterns: ['<rootDir>/dist/', '<rootDir>/out-tsc/'],
 };
 

@@ -13,6 +13,9 @@
     "target": "ES2022",
     "module": "preserve",
     "lib": ["ES2022", "dom"],
+    "paths": {
+      "springest/*": ["./projects/ui/src/lib/*/index.ts", "./projects/ui/src/lib/controls/*/index.ts", "./projects/ui/src/lib/*.ts"]
+    },
     "useDefineForClassFields": false
   },
   "angularCompilerOptions": {

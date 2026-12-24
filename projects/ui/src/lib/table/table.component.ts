@@ -18,11 +18,11 @@ import {Table, TableModule} from "@openng/optimus-ui/table";
 import {TranslatePipe, TranslateService} from "@ngx-translate/core";
 import {toSignal} from '@angular/core/rxjs-interop';
 import {DatePipe, NgTemplateOutlet} from "@angular/common";
-import {ButtonComponent} from '../button/button.component';
+import {ButtonComponent} from 'springest/button';
 import {Tooltip} from '@openng/optimus-ui/tooltip';
 import {SortEvent} from "@openng/optimus-ui/api";
-import {FormFieldComponent} from '../controls/form-field/form-field.component';
-import {BasicInputComponent} from '../controls/basic-input/basic-input.component';
+import {FormFieldComponent} from 'springest/form-field';
+import {BasicInputComponent} from 'springest/basic-input';
 import {FormField, form, required} from "@angular/forms/signals";
 
 let nextTableId = 0;

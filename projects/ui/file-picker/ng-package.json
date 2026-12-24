@@ -1,0 +1,5 @@
+{
+  "lib": {
+    "entryFile": "../src/lib/controls/file-picker/index.ts"
+  }
+}

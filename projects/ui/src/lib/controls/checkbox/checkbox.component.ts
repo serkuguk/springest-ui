@@ -3,7 +3,7 @@ import {FormsModule} from '@angular/forms';
 import {FormValueControl} from '@angular/forms/signals';
 import {CheckboxModule} from '@openng/optimus-ui/checkbox';
 
-import {FormFieldComponent} from '../form-field/form-field.component';
+import {FormFieldComponent} from 'springest/form-field';
 
 let nextId = 0;
 

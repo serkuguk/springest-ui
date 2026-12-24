@@ -1,6 +1,6 @@
 :host-context(.form-field_error) {
   .app-input {
-    border-color: #dc2626 !important;
+    border-color: var(--springest-danger, #dc2626) !important;
   }
 }
 
@@ -10,6 +10,7 @@
 }
 
 .basic-input {
+  position: relative;
   width: 100%;
 }
 
@@ -18,33 +19,84 @@
 }
 
 :host ::ng-deep .p-floatlabel label {
-  color: #64748b;
+  color: var(--springest-text-muted, #64748b);
 }
 
 .app-input {
   min-height: 2.75rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--springest-border, #cbd5e1);
   border-radius: 0.85rem;
-  background-color: #ffffff;
-  color: #0f172a;
+  background-color: var(--springest-surface, #ffffff);
+  color: var(--springest-text, #0f172a);
   width: 100%;
   padding: 0.85rem 0.95rem 0.35rem;
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 
   &_disabled {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    color: #94a3b8;
+    background: var(--springest-surface-disabled, #f8fafc);
+    border: 1px solid var(--springest-border-disabled, #e2e8f0);
+    color: var(--springest-text-disabled, #94a3b8);
   }
 }
 
 :host ::ng-deep .app-input:hover {
-  border-color: #93c5fd;
+  border-color: var(--springest-border-hover, #93c5fd);
 }
 
 :host ::ng-deep .app-input:focus,
 :host ::ng-deep .app-input:focus-visible {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.16);
+  border-color: var(--springest-border-focus, #3b82f6);
+  box-shadow: 0 0 0 0.25rem var(--springest-focus-ring, rgba(59, 130, 246, 0.16));
   outline: none;
+}
+
+// without the floating label there is nothing to reserve the top space for;
+// the sum of the paddings stays, so both modes have the same height
+.basic-input_plain .app-input {
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+.basic-input_plain .app-input::placeholder {
+  color: var(--springest-text-muted, #64748b);
+  opacity: 1;
+}
+
+.basic-input__icon {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1rem;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--springest-text-muted, #64748b);
+  pointer-events: none;
+}
+
+.basic-input_icon-left {
+  .app-input {
+    padding-left: 2.6rem;
+  }
+
+  label {
+    left: 2.6rem;
+  }
+
+  .basic-input__icon {
+    left: 0.95rem;
+  }
+}
+
+.basic-input_icon-right {
+  .app-input {
+    padding-right: 2.6rem;
+  }
+
+  label {
+    right: 2.6rem;
+  }
+
+  .basic-input__icon {
+    right: 0.95rem;
+  }
 }

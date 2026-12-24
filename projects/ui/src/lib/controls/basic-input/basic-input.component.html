@@ -1,4 +1,7 @@
-<div class="basic-input">
+<div class="basic-input"
+     [class.basic-input_plain]="!floatLabel()"
+     [class.basic-input_icon-left]="icon() && iconPos() === 'left'"
+     [class.basic-input_icon-right]="icon() && iconPos() === 'right'">
   <p-floatlabel>
     <input #control
       [type]="type()"
@@ -14,7 +17,8 @@
       [attr.autocapitalize]="autocapitalize()"
       [attr.lang]="lang()"
       [attr.spellcheck]="spellcheck()"
-      [attr.aria-label]="ariaLabel()"
+      [attr.placeholder]="floatLabel() ? null : placeholder() || null"
+      [attr.aria-label]="inputName()"
       [attr.aria-labelledby]="formField ? formField.labelledBy(ariaLabelledBy()) : ariaLabelledBy()"
       [attr.aria-describedby]="formField ? formField.describedBy(ariaDescribedBy()) : ariaDescribedBy()"
       [attr.aria-invalid]="formField ? formField.hasError() : ariaInvalid()"
@@ -22,7 +26,14 @@
       (blur)="onBlur()"
       [value]="value()"
     />
-    <label [for]="effectiveId()">{{label() ?? placeholder()}}</label>
+
+    @if (floatLabel()) {
+      <label [for]="effectiveId()">{{label() ?? placeholder()}}</label>
+    }
   </p-floatlabel>
+
+  @if (icon()) {
+    <i class="basic-input__icon" [class]="icon()" aria-hidden="true"></i>
+  }
 </div>
 

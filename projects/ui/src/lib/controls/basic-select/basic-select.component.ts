@@ -4,7 +4,7 @@ import {FormValueControl} from '@angular/forms/signals';
 import {FloatLabel} from '@openng/optimus-ui/floatlabel';
 import {Select, SelectChangeEvent} from '@openng/optimus-ui/select';
 
-import {FormFieldComponent} from '../form-field/form-field.component';
+import {FormFieldComponent} from 'springest/form-field';
 
 let nextId = 0;
 

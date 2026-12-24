@@ -11,38 +11,38 @@
 }
 
 :host ::ng-deep .p-floatlabel label {
-  color: #64748b;
+  color: var(--springest-text-muted, #64748b);
 }
 
 :host ::ng-deep .p-select {
   width: 100%;
   min-height: 2.75rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--springest-border, #cbd5e1);
   border-radius: 0.85rem;
-  background: #ffffff;
+  background: var(--springest-surface, #ffffff);
   box-shadow: none;
   transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
 :host ::ng-deep .p-select:hover {
-  border-color: #93c5fd;
+  border-color: var(--springest-border-hover, #93c5fd);
 }
 
 :host ::ng-deep .p-select.p-focus {
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.16);
+  border-color: var(--springest-border-focus, #3b82f6);
+  box-shadow: 0 0 0 0.25rem var(--springest-focus-ring, rgba(59, 130, 246, 0.16));
 }
 
 :host ::ng-deep .p-select-label {
-  color: #0f172a;
+  color: var(--springest-text, #0f172a);
 }
 
 :host ::ng-deep .p-select-dropdown,
 :host ::ng-deep .p-select-clear-icon {
-  color: #64748b;
+  color: var(--springest-text-muted, #64748b);
 }
 
 :host ::ng-deep .p-select.p-disabled {
-  background: #f8fafc;
-  border-color: #e2e8f0;
+  background: var(--springest-surface-disabled, #f8fafc);
+  border-color: var(--springest-border-disabled, #e2e8f0);
 }
